@@ -34,7 +34,7 @@
 | アクション | URL | 実行結果 |　body |
 |:--:|:--|:--|:--|
 | GET | [host]/battles.json?q=[:id] | 指定したidのユーザーの対戦履歴を取得 | |
-| | | | |
+| GET | [host]/battles/search.json?q=[:time] | 指定した時刻で対戦相手募集中のカードを取得 | |
 | | | | |
 | | | | |
 | | | | |
