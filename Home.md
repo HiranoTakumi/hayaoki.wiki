@@ -34,7 +34,7 @@
 |:--:|:--|:--|:--|
 | GET | [host]/battles/show/[:name].json | 指定したnameのユーザーの対戦履歴を取得 | |
 | GET | [host]/battles/search/[:time].json | 指定した時刻で対戦相手募集中のカードを取得 | |
-| POST | [host]/battles.json | 新規対戦レコードを追加 | |
+| POST | [host]/battles.json | 新規対戦レコードを追加 | {"applicant":"ABC", "getup":"7:00"} |
 | DELETE | [host]/battles/[:id].json | 指定したidの対戦レコードを削除 | |
 
 
