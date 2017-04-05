@@ -36,6 +36,7 @@
 | GET | [host]/battles/search/[:time].json | 指定した時刻で対戦相手募集中のレコードを取得 | |
 | GET | [host]/battles/fetch/[:name].json | 自分に対して対戦申し込みが来ていないかをチェック | |
 | POST | [host]/battles.json | 新規対戦レコードを追加 | {"applicant":"ABC", "getup":"7:00"} |
+| POST | [host]/battles/wake.json | 起床アクション | {"id":00, "winner":00} |
 | DELETE | [host]/battles/[:id].json | 指定したidの対戦レコードを削除 | |
 
 
