@@ -21,12 +21,11 @@
 
 
 ### Battleテーブル
-| id | applicant | authorizer | condition | flag | result | getup |
-|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 主キー | 申込者id(NOT NULL) | 受取者id | 試合状況 | フラグ | 勝者id | 起床時刻(NOT NULL) |
+| id | applicant | authorizer | wanted | winner | getup |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| 主キー | 申込者id(NOT NULL) | 受取者id | 募集中 | 勝者id | 起床時刻(NOT NULL) |
 
-* condition: trueなら試合終了もしくは試合中、falseなら申し込み中
-* flag: 初期状態でfalse、起床時刻を迎えた後にクライアントはflagを確認し、falseならtrueにする。先にtrueにしたほうが勝ちで、すでにtrueになっていれば負け
+* wanted: trueなら対戦相手募集中、falseなら募集終了
 * result: 勝った方のユーザーid、引き分けなら-1
 * getup: 対戦時刻、文字列で扱う。am7時->7:00, pm6時45分->18:45
 
