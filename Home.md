@@ -26,13 +26,15 @@
 | 主キー | 申込者id(NOT NULL) | 受取者id | 募集中 | 勝者id | 起床時刻(NOT NULL) |
 
 * wanted: trueなら対戦相手募集中、falseなら募集終了
-* result: 勝った方のユーザーid、引き分けなら-1
+* winner: 初期値はnil、先にアクセスしたユーザーが自分のidを入れる、引き分けなら-1
 * getup: 対戦時刻、文字列で扱う。am7時->7:00, pm6時45分->18:45
 
 | アクション | URL | 実行結果 |　body |
 |:--:|:--|:--|:--|
+| GET | [host]/battles.json | 全対戦レコードを取得 | |
 | GET | [host]/battles/show/[:name].json | 指定したnameのユーザーの対戦履歴を取得 | |
-| GET | [host]/battles/search/[:time].json | 指定した時刻で対戦相手募集中のカードを取得 | |
+| GET | [host]/battles/search/[:time].json | 指定した時刻で対戦相手募集中のレコードを取得 | |
+| GET | [host]/battles/fetch/[:name].json | 自分に対して対戦申し込みが来ていないかをチェック | |
 | POST | [host]/battles.json | 新規対戦レコードを追加 | {"applicant":"ABC", "getup":"7:00"} |
 | DELETE | [host]/battles/[:id].json | 指定したidの対戦レコードを削除 | |
 
