@@ -1,8 +1,9 @@
 # テーブル  
 ### Userテーブル　　
-| id | name | password | win | lose | draw | score |
-|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| 主キー | ユーザー名(NOT NULL) | パスワード(NOT NULL) | 勝ち数 | 負け数 | 分け数 | スコア |
+| カラム名 | id | name | password | win | lose | draw | score |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| カラムの意味 | 主キー | ユーザー名(NOT NULL) | パスワード(NOT NULL) | 勝ち数 | 負け数 | 分け数 | スコア |
+| カラムの型 | integer | string | string | integer | integer | integer | integer |
 
 * passwardは使用しない可能性があります
 
@@ -21,25 +22,38 @@
 
 
 ### Battleテーブル
-| id | applicant | authorizer | wanted | winner | getup |
+| カラム名 | id | applicant_id | authorizer_id | winner_id | getup |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| 主キー | 申込者id(NOT NULL) | 受取者id | 募集中 | 勝者id | 起床時刻(NOT NULL) |
+| カラムの意味 | 主キー | 申込者id(NOT NULL) | 受取者id | 勝者id | 起床時刻(NOT NULL) |
+| カラムの型 | integer | reference | reference | integer | datetime |
 
-* wanted: trueなら対戦相手募集中、falseなら募集終了
-* winner: 初期値はnil、先にアクセスしたユーザーが自分のidを入れる、引き分けなら-1
-* getup: 対戦時刻、文字列で扱う。am7時->7:00, pm6時45分->18:45
+* applicant_id: Userテーブルのidカラムを外部キーとする
+* authorizer_id: Userテーブルのidカラムを外部キーとする
+* winner_id: 初期値はnil、先にアクセスしたユーザーが自分のidを入れる、引き分けなら-1
+* getup: 対戦時刻。日付型で扱う。
 
 | アクション | URL | 実行結果 |　body |
 |:--:|:--|:--|:--|
 | GET | [host]/battles.json | 全対戦レコードを取得 | |
 | GET | [host]/battles/show/[:name].json | 指定したnameのユーザーの対戦履歴を取得 | |
-| GET | [host]/battles/search/[:time].json | 指定した時刻で対戦相手募集中のレコードを取得 | |
-| GET | [host]/battles/fetch/[:name].json | 自分に対して対戦申し込みが来ていないかをチェック | |
-| POST | [host]/battles.json | 新規対戦レコードを追加 | {"applicant":"ABC", "getup":"7:00"} |
-| POST | [host]/battles/wake.json | 起床アクション | {"id":対戦レコードid, "winner":ユーザーid} |
-| DELETE | [host]/battles/[:id].json | 指定したidの対戦レコードを削除 | |
+| POST | [host]/battles/wake.json | 起床アクション | {"id":対戦レコードid, "winner_id":ユーザーid} |
 
 
+### Recruitテーブル
+| カラム名 | id | applicant_id | authorizer_id | getup |
+|:--:|:--:|:--:|:--:|:--:|
+| カラムの意味 | 主キー | 申込者id(NOT NULL) | 受取者id | 起床時刻(NOT NULL) |
+| カラムの型 | integer | integer | integer | integer | datetime |
+
+対戦募集レコードを管理するテーブル。対戦が成立すればBattleテーブルにレコードが追加され、Recruitテーブルのレコードは削除される
 
 
-
+| アクション | URL | 実行結果 |　body |
+|:--:|:--|:--|:--|
+| GET | [host]/battles.json | 全ての募集をみる | |
+| GET | [host]/battles/fetch/[:name].json | 自分に対戦申し込みが来ていないかをチェック | |
+| POST | [host]/battles/search/[:name].json | 対戦時刻で検索、「時」単位で抽出する |　｛"getup":{"year":, "month":, "day":, "hour":, "min":, "sec":}} |
+| POST | [host]/battles.json | 募集レコードを作成する | {"applicant": "ABC", "authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":, "sec":}} |
+| POST | [host]/battles/accept.json | 対戦を受け入れる。その後、保存されたBattleレコードをユーザーに渡す | {"applicant": "ABC", "authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":, "sec":}} |
+| PATCH | [host]/battles/[:id].json | 募集レコードを編集する | {"authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":, "sec":}} |
+| DELETE | [host]/battles/[:id].json | 募集レコードを削除する | |
