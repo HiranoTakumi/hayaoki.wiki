@@ -29,6 +29,7 @@
 
 * applicant_id: Userテーブルのidカラムを外部キーとする
 * authorizer_id: Userテーブルのidカラムを外部キーとする
+* ユーザーが削除されると、そのidを保持するBattleレコードは自動で削除される
 * winner_id: 初期値はnil、先にアクセスしたユーザーが自分のidを入れる、引き分けなら-1
 * getup: 対戦時刻。日付型で扱う。
 
