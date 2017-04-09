@@ -9,11 +9,11 @@
 
 | アクション | URL | 実行結果 |　body |
 |:--:|:--|:--|:--|
-| GET | [host]/users.json | Userテーブルのid, name, scoreを、scoreの降順に取得 | |
-| GET | [host]/users/show/[:name].json | 指定した:nameを持つユーザーのname, win, lose, draw, scoreを取得 | |
+| GET | [host]/users.json | Userテーブルのname, scoreを、scoreの降順に取得 | |
+| GET | [host]/users/show/[:name].json | 指定したnameを持つユーザーのname, win, lose, draw, scoreを取得 | |
 | GET | [host]/users/search/ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | |
 | POST | [host]/users.json | ユーザー名とパスワードを指定して新しいアカウントを作成 | {"name":"ABC", "password":"CBA"} |
-| PATCH | [host]/users/[:id].json | 指定したidのユーザー名を変更 | {"name": "ABC"} |
+| PATCH | [host]/users/[:id].json | 指定したidのユーザー名、パスワードを変更 | {"name": "ABC", "passward":"CBA"} |
 | DELETE | [host]/users/[:id].json | 指定したidのユーザーアカウントを削除 | |
 
 
@@ -24,7 +24,7 @@
 ### Battleテーブル
 | カラム名 | id | applicant_id | authorizer_id | winner_id | getup |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| カラムの意味 | 主キー | 申込者id(NOT NULL) | 受取者id | 勝者id | 起床時刻(NOT NULL) |
+| カラムの意味 | 主キー | 申込者id(NOT NULL) | 受取者id(NOT NULL) | 勝者id | 起床時刻(NOT NULL) |
 | カラムの型 | integer | reference | reference | integer | datetime |
 
 * applicant_id: Userテーブルのidカラムを外部キーとする
@@ -53,8 +53,8 @@
 |:--:|:--|:--|:--|
 | GET | [host]/battles.json | 全ての募集をみる | |
 | GET | [host]/battles/fetch/[:name].json | 自分に対戦申し込みが来ていないかをチェック | |
-| POST | [host]/battles/search/[:name].json | 対戦時刻で検索、「時」単位で抽出する |　｛"getup":{"year":, "month":, "day":, "hour":, "min":, "sec":}} |
-| POST | [host]/battles.json | 募集レコードを作成する | {"applicant": "ABC", "authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":, "sec":}} |
-| POST | [host]/battles/accept.json | 対戦を受け入れる。その後、保存されたBattleレコードをユーザーに渡す | {"applicant": "ABC", "authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":, "sec":}} |
-| PATCH | [host]/battles/[:id].json | 募集レコードを編集する | {"authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":, "sec":}} |
+| POST | [host]/battles/search/[:name].json | 対戦時刻で検索、「時」単位で抽出する |　｛"getup":{"year":, "month":, "day":, "hour":}} |
+| POST | [host]/battles.json | 募集レコードを作成する | {"applicant": "ABC", "authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":}} |
+| POST | [host]/battles/accept.json | 対戦を受け入れる。その後、保存されたBattleレコードをユーザーに渡す | {"applicant": "ABC", "authorizer": "CBA",} |
+| PATCH | [host]/battles/[:id].json | 募集レコードを編集する | {"authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":}} |
 | DELETE | [host]/battles/[:id].json | 募集レコードを削除する | |
