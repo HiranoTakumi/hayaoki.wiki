@@ -22,7 +22,7 @@
 
 
 ### Battleテーブル
-| カラム名 | id | applicant_id | authorizer_id | winner_id | getup |
+| カラム名 | id | applicant_id | authorizer_id | result | getup |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | カラムの意味 | 主キー | 申込者id(NOT NULL) | 受取者id(NOT NULL) | 勝者id | 起床時刻(NOT NULL) |
 | カラムの型 | integer | reference | reference | integer | datetime |
@@ -30,7 +30,7 @@
 * applicant_id: Userテーブルのidカラムを外部キーとする
 * authorizer_id: Userテーブルのidカラムを外部キーとする
 * ユーザーが削除されると、そのidを保持するBattleレコードは自動で削除される
-* winner_id: 初期値はnil、先にアクセスしたユーザーが自分のidを入れる、引き分けなら-1
+* result: 初期値はnil、applicantの勝利で1、authorizerの勝利で-1、引き分けで0
 * getup: 対戦時刻。日付型で扱う。
 
 | アクション | URL | 実行結果 |　body |
@@ -46,8 +46,8 @@
 | カラムの意味 | 主キー | 申込者id(NOT NULL) | 受取者id | 起床時刻(NOT NULL) |
 | カラムの型 | integer | integer | integer | integer | datetime |
 
-対戦募集レコードを管理するテーブル。対戦が成立すればBattleテーブルにレコードが追加され、Recruitテーブルのレコードは削除される
-
+* 対戦募集レコードを管理するテーブル。対戦が成立すればBattleテーブルにレコードが追加され、Recruitテーブルのレコードは削除される
+* applicant_id: Userテーブルのidカラムを外部キーとする
 
 | アクション | URL | 実行結果 |　body |
 |:--:|:--|:--|:--|
