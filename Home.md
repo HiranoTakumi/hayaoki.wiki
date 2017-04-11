@@ -1,11 +1,10 @@
 # テーブル  
 ### Userテーブル　　
-| カラム名 | id | name | password | win | lose | draw | score |
-|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| カラムの意味 | 主キー | ユーザー名(NOT NULL) | パスワード(NOT NULL) | 勝ち数 | 負け数 | 分け数 | スコア |
-| カラムの型 | integer | string | string | integer | integer | integer | integer |
+| カラム名 | id | name | win | lose | draw | score |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| カラムの意味 | 主キー | ユーザー名(NOT NULL) | 勝ち数 | 負け数 | 分け数 | スコア |
+| カラムの型 | integer | string | integer | integer | integer | integer |
 
-* passwardは使用しない可能性があります
 
 | アクション | URL | 実行結果 |　body |
 |:--:|:--|:--|:--|
