@@ -55,6 +55,6 @@
 | GET | [host]/battles/fetch/[:name].json | 自分に対戦申し込みが来ていないかをチェック | |
 | POST | [host]/battles/search.json | 対戦時刻で検索、「時」単位で抽出する |　｛"getup":{"year":, "month":, "day":, "hour":}} |
 | POST | [host]/battles.json | 募集レコードを作成する | {"applicant": "ABC", "authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":}} |
-| POST | [host]/battles/accept.json | 対戦を受け入れる。その後、保存されたBattleレコードをユーザーに渡す | {"authorizer": "CBA",} |
+| POST | [host]/battles/accept.json | 対戦を受け入れる。その後、保存されたBattleレコードをユーザーに渡す | {"id":1,"authorizer": "CBA",} |
 | PATCH | [host]/battles/[:id].json | 募集レコードを編集する | {"authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":}} |
 | DELETE | [host]/battles/[:id].json | 募集レコードを削除する | |
