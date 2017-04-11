@@ -11,8 +11,8 @@
 | GET | [host]/users.json | Userテーブルのname, scoreを、scoreの降順に取得 | |
 | GET | [host]/users/show/[:name].json | 指定したnameを持つユーザーのname, win, lose, draw, scoreを取得 | |
 | GET | [host]/users/search/ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | |
-| POST | [host]/users.json | ユーザー名とパスワードを指定して新しいアカウントを作成 | {"name":"ABC", "password":"CBA"} |
-| PATCH | [host]/users/[:id].json | 指定したidのユーザー名、パスワードを変更 | {"name": "ABC", "passward":"CBA"} |
+| POST | [host]/users.json | ユーザー名とパスワードを指定して新しいアカウントを作成 | {"name":"ABC"} |
+| PATCH | [host]/users/[:id].json | 指定したidのユーザー名、パスワードを変更 | {"name": "ABC"} |
 | DELETE | [host]/users/[:id].json | 指定したidのユーザーアカウントを削除 | |
 
 
