@@ -44,7 +44,7 @@
 | カラム名 | id | applicant_id | authorizer_id | getup |
 |:--:|:--:|:--:|:--:|:--:|
 | カラムの意味 | 主キー | 申込者id(NOT NULL) | 受取者id | 起床時刻(NOT NULL) |
-| カラムの型 | integer | integer | integer | integer | datetime |
+| カラムの型 | integer | references | integer | integer | datetime |
 
 * 対戦募集レコードを管理するテーブル。対戦が成立すればBattleテーブルにレコードが追加され、Recruitテーブルのレコードは削除される
 * applicant_id: Userテーブルのidカラムを外部キーとする
