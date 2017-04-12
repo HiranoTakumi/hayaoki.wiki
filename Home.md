@@ -23,7 +23,7 @@
 ### Battleテーブル
 | カラム名 | id | applicant_id | authorizer_id | result | getup |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| カラムの意味 | 主キー | 申込者id(NOT NULL) | 受取者id(NOT NULL) | 勝者id | 起床時刻(NOT NULL) |
+| カラムの意味 | 主キー | 申込者id(NOT NULL) | 受取者id(NOT NULL) | 対戦結果 | 起床時刻(NOT NULL) |
 | カラムの型 | integer | reference | reference | integer | datetime |
 
 * applicant_id: Userテーブルのidカラムを外部キーとする
