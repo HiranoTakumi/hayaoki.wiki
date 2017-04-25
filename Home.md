@@ -35,7 +35,7 @@
 | アクション | URL | 実行内容 |　BODY | RETURN(成功時) | RETURN(失敗時) |
 |:--:|:--|:--|:--|:--|:--|
 | GET | [host]/battles.json | 全対戦レコードを新しいものから取得 | | {"id":90, "applicant":"ABC", "authorizer":"CBA", "result":1, "getup":"2017-05-05T20:06:00.000+09:00", "created_at":"2017-04-19T18:29:17.000+09:00","updated_at":"2017-04-19T18:29:17.000+09:00"}... | |
-| GET | [host]/battles/show/[:name].json | 指定したnameのユーザーの対戦履歴を取得 | {"id":90, "applicant":"ABC", "authorizer":"CBA", "result":1, "getup":"2017-05-05T20:06:00.000+09:00", "created_at":"2017-04-19T18:29:17.000+09:00","updated_at":"2017-04-19T18:29:17.000+09:00"}... | |
+| GET | [host]/battles/show/[:name].json | 指定したnameのユーザーの対戦履歴を取得 | | {"id":90, "applicant":"ABC", "authorizer":"CBA", "result":1, "getup":"2017-05-05T20:06:00.000+09:00", "created_at":"2017-04-19T18:29:17.000+09:00","updated_at":"2017-04-19T18:29:17.000+09:00"}... | |
 | POST | [host]/battles/wake.json | 起床アクション | {"id":90(対戦レコードid), "winner_id":4(ユーザーid)} | "You win!"(勝ち) or "You lose."(負け) or "Draw game!"(引き分け) | "You got up too earlier."(起床時刻よりも早い時) |
 
 
