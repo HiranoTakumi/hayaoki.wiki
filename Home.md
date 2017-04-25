@@ -8,12 +8,12 @@
 
 | アクション | URL | 実行内容 |　BODY | RETURN(成功時) | RETURN(失敗時) |
 |:--:|:--|:--|:--|:--|:--|
-| GET | [host]/users.json | Userテーブルのname, scoreを、scoreの降順に取得 | | {<br>"name":"ABC", <br> "score":9<br>}... | NULL |
-| GET | [host]/users/show/[:name].json | 指定したnameを持つユーザーのname, win, lose, draw, scoreを取得 | | {<br>"name": "ABC",  <br>"win":10,<br> "lose":5,<br> "draw":1,<br> "score":9<br>} | "The user "ABC" was not found." |
-| GET | [host]/users/search/ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | | {<br>"name":"ABC", <br>"score":9<br>}... | NULL |
-| POST | [host]/users.json | ユーザー名とパスワードを指定して新しいアカウントを作成 | {<br>"name":"ABC"<br>} | {<br>"id":4, <br>"name":"ABC"<br>} | "Create failed!" |
-| PATCH | [host]/users/[:id].json | 指定したidのユーザー名、パスワードを変更 | {<br>"name": "ABC"<br>} | {<br>"id":4, <br>"name":"ABC"<br>} | "Update failed!" |
-| DELETE | [host]/users/[:id].json | 指定したidのユーザーアカウントを削除 | | "User deleted!" | "Delete failed!" |
+| GET | [host]/<br>users.json | Userテーブルのname, scoreを、scoreの降順に取得 | | {<br>"name":"ABC", <br> "score":9<br>}... | NULL |
+| GET | [host]/<br>users/<br>show/<br>[:name].json | 指定したnameを持つユーザーのname, win, lose, draw, scoreを取得 | | {<br>"name": "ABC",  <br>"win":10,<br> "lose":5,<br> "draw":1,<br> "score":9<br>} | "The user "ABC" was not found." |
+| GET | [host]/<br>users/<br>search/<br>ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | | {<br>"name":"ABC", <br>"score":9<br>}... | NULL |
+| POST | [host]/<br>users.json | ユーザー名とパスワードを指定して新しいアカウントを作成 | {<br>"name":"ABC"<br>} | {<br>"id":4, <br>"name":"ABC"<br>} | "Create failed!" |
+| PATCH | [host]/<br>users/<br>[:id].json | 指定したidのユーザー名、パスワードを変更 | {<br>"name": "ABC"<br>} | {<br>"id":4, <br>"name":"ABC"<br>} | "Update failed!" |
+| DELETE | [host]/<br>users/<br>[:id].json | 指定したidのユーザーアカウントを削除 | | "User deleted!" | "Delete failed!" |
 
 
 
@@ -34,9 +34,9 @@
 
 | アクション | URL | 実行内容 |　BODY | RETURN(成功時) | RETURN(失敗時) |
 |:--:|:--|:--|:--|:--|:--|
-| GET | [host]/battles.json | 全対戦レコードを新しいものから取得 | | {<br>"id":90,<br> "applicant":"ABC",<br> "authorizer":"CBA",<br> "result":1,<br> "getup":"2017-05-05T20:06:00.000+09:00",<br> "created_at":"2017-04-19T18:29:17.000+09:00",<br> "updated_at":"2017-04-19T18:29:17.000+09:00"<br>}... | NULL |
-| GET | [host]/battles/show/[:name].json | 指定したnameのユーザーの対戦履歴を取得 | | {<br>"id":90,<br> "applicant":"ABC", <br>"authorizer":"CBA",<br> "result":1,<br> "getup":"2017-05-05T20:06:00.000+09:00",<br> "created_at":"2017-04-19T18:29:17.000+09:00",<br> "updated_at":"2017-04-19T18:29:17.000+09:00"<br>}... | NULL |
-| POST | [host]/battles/wake.json | 起床アクション | {<br>"id":90(対戦レコードid),<br> "winner_id":4(ユーザーid)<br>} | "You win!"(勝ち) or<br> "You lose."(負け) or<br> "Draw game!"(引き分け) | "You got up too earlier."<br>(起床時刻よりも早い時) |
+| GET | [host]/<br>battles.json | 全対戦レコードを新しいものから取得 | | {<br>"id":90,<br> "applicant":"ABC",<br> "authorizer":"CBA",<br> "result":1,<br> "getup":"2017-05-05T20:06:00.000+09:00",<br> "created_at":"2017-04-19T18:29:17.000+09:00",<br> "updated_at":"2017-04-19T18:29:17.000+09:00"<br>}... | NULL |
+| GET | [host]/<br>battles/<br>show/<br>[:name].json | 指定したnameのユーザーの対戦履歴を取得 | | {<br>"id":90,<br> "applicant":"ABC", <br>"authorizer":"CBA",<br> "result":1,<br> "getup":"2017-05-05T20:06:00.000+09:00",<br> "created_at":"2017-04-19T18:29:17.000+09:00",<br> "updated_at":"2017-04-19T18:29:17.000+09:00"<br>}... | NULL |
+| POST | [host]/<br>battles/<br>wake.json | 起床アクション | {<br>"id":90(対戦レコードid),<br> "winner_id":4(ユーザーid)<br>} | "You win!"(勝ち) or<br> "You lose."(負け) or<br> "Draw game!"(引き分け) | "You got up too earlier."<br>(起床時刻よりも早い時) |
 
 
 ### Recruitテーブル
