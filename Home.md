@@ -8,11 +8,11 @@
 
 | アクション | URL | 実行内容 |　BODY | RETURN(成功時) | RETURN(失敗時) |
 |:--:|:--|:--|:--|:--|:--|
-| GET | [host]/users.json | Userテーブルのname, scoreを、scoreの降順に取得 | | {"name":"ABC", <br> "score":9}... | NULL |
-| GET | [host]/users/show/[:name].json | 指定したnameを持つユーザーのname, win, lose, draw, scoreを取得 | | {"name": "ABC",  <br>"win":10,<br> "lose":5,<br> "draw":1,<br> "score":9} | "The user "ABC" was not found." |
-| GET | [host]/users/search/ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | | {"name":"ABC", <br>"score":9}... | NULL |
-| POST | [host]/users.json | ユーザー名とパスワードを指定して新しいアカウントを作成 | {"name":"ABC"} | {"id":4, <br>"name":"ABC"} | "Create failed!" |
-| PATCH | [host]/users/[:id].json | 指定したidのユーザー名、パスワードを変更 | {"name": "ABC"} | {"id":4, "name":"ABC"} | "Update failed!" |
+| GET | [host]/users.json | Userテーブルのname, scoreを、scoreの降順に取得 | | {<br>"name":"ABC", <br> "score":9<br>}... | NULL |
+| GET | [host]/users/show/[:name].json | 指定したnameを持つユーザーのname, win, lose, draw, scoreを取得 | | {<br>"name": "ABC",  <br>"win":10,<br> "lose":5,<br> "draw":1,<br> "score":9<br>} | "The user "ABC" was not found." |
+| GET | [host]/users/search/ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | | {<br>"name":"ABC", <br>"score":9<br>}... | NULL |
+| POST | [host]/users.json | ユーザー名とパスワードを指定して新しいアカウントを作成 | {"name":"ABC"} | {<br>"id":4, <br>"name":"ABC"<br>} | "Create failed!" |
+| PATCH | [host]/users/[:id].json | 指定したidのユーザー名、パスワードを変更 | {<br>"name": "ABC"<br>} | {<br>"id":4, <br>"name":"ABC"<br>} | "Update failed!" |
 | DELETE | [host]/users/[:id].json | 指定したidのユーザーアカウントを削除 | | "User deleted!" | "Delete failed!" |
 
 
