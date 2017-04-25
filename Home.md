@@ -6,14 +6,14 @@
 | カラムの型 | integer | string | integer | integer | integer | integer |
 
 
-| アクション | URL | 実行結果 |　body |
-|:--:|:--|:--|:--|
-| GET | [host]/users.json | Userテーブルのname, scoreを、scoreの降順に取得 | |
-| GET | [host]/users/show/[:name].json | 指定したnameを持つユーザーのname, win, lose, draw, scoreを取得 | |
-| GET | [host]/users/search/ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | |
-| POST | [host]/users.json | ユーザー名とパスワードを指定して新しいアカウントを作成 | {"name":"ABC"} |
-| PATCH | [host]/users/[:id].json | 指定したidのユーザー名、パスワードを変更 | {"name": "ABC"} |
-| DELETE | [host]/users/[:id].json | 指定したidのユーザーアカウントを削除 | |
+| アクション | URL | 実行結果 |　BODY | RETURN(成功時) | RETURN(失敗時) |
+|:--:|:--|:--|:--|:--|
+| GET | [host]/users.json | Userテーブルのname, scoreを、scoreの降順に取得 | | {"name":"ABC", "score":9}... | |
+| GET | [host]/users/show/[:name].json | 指定したnameを持つユーザーのname, win, lose, draw, scoreを取得 | | {"name": "ABC", "win":10, "lose":5, "draw":1, "score":9} | "The user "ABC" was not found." |
+| GET | [host]/users/search/ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | | {"name":"ABC", "score":9}... | |
+| POST | [host]/users.json | ユーザー名とパスワードを指定して新しいアカウントを作成 | {"name":"ABC"} | {"id":4, "name":"ABC"} | "Create failed!" |
+| PATCH | [host]/users/[:id].json | 指定したidのユーザー名、パスワードを変更 | {"name": "ABC"} | {"id":4, "name":"ABC"} | "Update failed!" |
+| DELETE | [host]/users/[:id].json | 指定したidのユーザーアカウントを削除 | "User deleted!" | "Delete failed!" |
 
 
 
