@@ -8,9 +8,9 @@
 
 | アクション | URL | 実行内容 |　BODY | RETURN(成功時) | RETURN(失敗時) |
 |:--:|:--|:--|:--|:--|:--|
-| GET | [host]/users.json | Userテーブルのname, scoreを、scoreの降順に取得 | | {"name":"ABC", "score":9}... | |
+| GET | [host]/users.json | Userテーブルのname, scoreを、scoreの降順に取得 | | {"name":"ABC", "score":9}... | NULL |
 | GET | [host]/users/show/[:name].json | 指定したnameを持つユーザーのname, win, lose, draw, scoreを取得 | | {"name": "ABC", "win":10, "lose":5, "draw":1, "score":9} | "The user "ABC" was not found." |
-| GET | [host]/users/search/ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | | {"name":"ABC", "score":9}... | |
+| GET | [host]/users/search/ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | | {"name":"ABC", "score":9}... | NULL |
 | POST | [host]/users.json | ユーザー名とパスワードを指定して新しいアカウントを作成 | {"name":"ABC"} | {"id":4, "name":"ABC"} | "Create failed!" |
 | PATCH | [host]/users/[:id].json | 指定したidのユーザー名、パスワードを変更 | {"name": "ABC"} | {"id":4, "name":"ABC"} | "Update failed!" |
 | DELETE | [host]/users/[:id].json | 指定したidのユーザーアカウントを削除 | | "User deleted!" | "Delete failed!" |
@@ -34,8 +34,8 @@
 
 | アクション | URL | 実行内容 |　BODY | RETURN(成功時) | RETURN(失敗時) |
 |:--:|:--|:--|:--|:--|:--|
-| GET | [host]/battles.json | 全対戦レコードを新しいものから取得 | | {"id":90, "applicant":"ABC", "authorizer":"CBA", "result":1, "getup":"2017-05-05T20:06:00.000+09:00", "created_at":"2017-04-19T18:29:17.000+09:00","updated_at":"2017-04-19T18:29:17.000+09:00"}... | |
-| GET | [host]/battles/show/[:name].json | 指定したnameのユーザーの対戦履歴を取得 | | {"id":90, "applicant":"ABC", "authorizer":"CBA", "result":1, "getup":"2017-05-05T20:06:00.000+09:00", "created_at":"2017-04-19T18:29:17.000+09:00","updated_at":"2017-04-19T18:29:17.000+09:00"}... | |
+| GET | [host]/battles.json | 全対戦レコードを新しいものから取得 | | {"id":90, "applicant":"ABC", "authorizer":"CBA", "result":1, "getup":"2017-05-05T20:06:00.000+09:00", "created_at":"2017-04-19T18:29:17.000+09:00","updated_at":"2017-04-19T18:29:17.000+09:00"}... | NULL |
+| GET | [host]/battles/show/[:name].json | 指定したnameのユーザーの対戦履歴を取得 | | {"id":90, "applicant":"ABC", "authorizer":"CBA", "result":1, "getup":"2017-05-05T20:06:00.000+09:00", "created_at":"2017-04-19T18:29:17.000+09:00","updated_at":"2017-04-19T18:29:17.000+09:00"}... | NULL |
 | POST | [host]/battles/wake.json | 起床アクション | {"id":90(対戦レコードid), "winner_id":4(ユーザーid)} | "You win!"(勝ち) or "You lose."(負け) or "Draw game!"(引き分け) | "You got up too earlier."(起床時刻よりも早い時) |
 
 
@@ -48,12 +48,12 @@
 * 対戦募集レコードを管理するテーブル。対戦が成立すればBattleテーブルにレコードが追加され、Recruitテーブルのレコードは削除される
 * applicant_id: Userテーブルのidカラムを外部キーとする
 
-| アクション | URL | 実行結果 |　body |
-|:--:|:--|:--|:--|
-| GET | [host]/recruits.json | 対戦相手を指定していない募集をみる | |
-| GET | [host]/recruits/fetch/[:name].json | 自分に対戦申し込みが来ていないかをチェック | |
-| POST | [host]/recruits/search.json | 対戦時刻で検索、「時」単位で抽出する |　｛"getup":{"year":, "month":, "day":, "hour":}} |
-| POST | [host]/recruits.json | 募集レコードを作成する | {"applicant": "ABC", "authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":}} |
-| POST | [host]/recruits/accept.json | 対戦を受け入れる。その後、保存されたBattleレコードをユーザーに渡す | {"id":1,"authorizer": "CBA"} |
-| PATCH | [host]/recruits/[:id].json | 募集レコードを編集する | {"authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":}} |
-| DELETE | [host]/recruits/[:id].json | 募集レコードを削除する | |
+| アクション | URL | 実行結果 |　BODY | RESULT(成功時) | RESULT(失敗時) |
+|:--:|:--|:--|:--|:--|:--|
+| GET | [host]/recruits.json | 対戦相手を指定していない募集をみる | | {"id":3,"applicant":"ABC","getup":"2017-05-05T20:18:00.000+09:00","created_at":"2017-04-13T13:18:50.000+09:00","updated_at":"2017-04-13T13:18:50.000+09:00"}... | NULL |
+| GET | [host]/recruits/fetch/[:name].json | 自分に対戦申し込みが来ていないかをチェック | | {"id":3,"applicant":"ABC","getup":"2017-05-05T20:18:00.000+09:00","created_at":"2017-04-13T13:18:50.000+09:00","updated_at":"2017-04-13T13:18:50.000+09:00"}... | NULL |
+| POST | [host]/recruits/search.json | 対戦時刻で検索、「時」単位で抽出する |　｛"getup":{"year"2017:, "month":5, "day":5, "hour":7}} | {"id":6,"applicant":"ABC","getup":"2017-05-05T7:30:00.000+09:00","created_at":"2017-04-13T13:18:50.000+09:00","updated_at":"2017-04-13T13:18:50.000+09:00"}... | NULL |
+| POST | [host]/recruits.json | 募集レコードを作成する | {"applicant": "ABC", "authorizer": "CBA", "getup":{"year":, "month":, "day":, "hour":, "min":}} | {"id":14,"applicant":"ABC","authorizer":"CBA","getup":"2017-05-05T08:00:00.000+09:00","created_at":"2017-04-25T11:26:55.000+09:00","updated_at":"2017-04-25T11:26:55.000+09:00"} | "Save failed!" |
+| POST | [host]/recruits/accept.json | 対戦を受け入れる。その後、保存されたBattleレコードをユーザーに渡す | {"id":1(募集レコードid),"authorizer": "CBA"} | {"id":93, "applicant":"ABC", "authorizer":"CBA", "result":1, "getup":"2017-05-05T20:06:00.000+09:00", "created_at":"2017-04-19T18:29:17.000+09:00","updated_at":"2017-04-19T18:29:17.000+09:00"} | "Acception failed!" |
+| PATCH | [host]/recruits/[:id].json | 募集レコードを編集する | {"authorizer": "CBA", "getup":{"year":2017, "month":5, "day":5, "hour":8, "min":30}} | {"id":14,"applicant":"ABC","authorizer":"CBA","getup":"2017-05-05T08:30:00.000+09:00","created_at":"2017-04-25T11:26:55.000+09:00","updated_at":"2017-04-25T11:26:55.000+09:00"} | "Update failed!" |
+| DELETE | [host]/recruits/[:id].json | 募集レコードを削除する | | "Recruit deleted!" | "Delete failed!" |
