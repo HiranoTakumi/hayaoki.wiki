@@ -7,7 +7,7 @@
 
 
 | アクション | URL | 実行結果 |　BODY | RETURN(成功時) | RETURN(失敗時) |
-|:--:|:--|:--|:--|:--|
+|:--:|:--|:--|:--|:--|:--|
 | GET | [host]/users.json | Userテーブルのname, scoreを、scoreの降順に取得 | | {"name":"ABC", "score":9}... | |
 | GET | [host]/users/show/[:name].json | 指定したnameを持つユーザーのname, win, lose, draw, scoreを取得 | | {"name": "ABC", "win":10, "lose":5, "draw":1, "score":9} | "The user "ABC" was not found." |
 | GET | [host]/users/search/ABC.json | nameカラムに"ABC"という文字列を含むユーザーのname, scoreを取得 | | {"name":"ABC", "score":9}... | |
