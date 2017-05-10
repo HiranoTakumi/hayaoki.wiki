@@ -59,3 +59,6 @@
 | POST | [host]/<br>recruits/<br>accept.json | 対戦を受け入れる。その後、保存されたBattleレコードをユーザーに渡す | {<br>"id":1(募集レコードid),<br>"authorizer": "CBA"<br>} | {<br>"id":93,<br> "applicant":"ABC",<br> "authorizer":"CBA",<br> "result":NULL,<br> "getup":"2017-05-05T20:06:00.000+09:00",<br> "created_at":"2017-04-19T18:29:17.000+09:00",<br>"updated_at":"2017-04-19T18:29:17.000+09:00"<br>} | "Acception failed!" |
 | PATCH | [host]/<br>recruits/<br>[:id].json | 募集レコードを編集する | {<br>"authorizer":"CBA",<br> "getup":<br>{"year":2017,<br> "month":5,<br> "day":5,<br> "hour":8,<br> "min":30<br>}<br>} | {<br>"id":14,<br>"applicant":"ABC",<br>"authorizer":"CBA",<br>"getup":"2017-05-05T08:30:00.000+09:00"<br>,"created_at":"2017-04-25T11:26:55.000+09:00",<br>"updated_at":"2017-04-25T11:26:55.000+09:00"<br>} | "Update failed!" |
 | DELETE | [host]/<br>recruits/<br>[:id].json | 募集レコードを削除する | | "Recruit deleted!" | "Delete failed!" |
+
+
+[リンク](http://github.com/HiranoTakumi/hayaoki/wiki/test1)
